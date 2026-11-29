@@ -5,9 +5,9 @@ extrair caracteristicas espectrais/temporais e classificar cada golpe. Tambem ge
 os espectrogramas e graficos de calibracao e exporta modelos e templates espectrais
 para a etapa seguinte (separacao de misturas), que fica com outra parte da equipe.
 
-Estrutura esperada dos dados (um instrumento por gravacao, mono ou estereo, .wav):
-    dados/calibracao/{surdo,tamborim,caixa}/*.wav   usados para ajustar o modelo
-    dados/avaliacao/{surdo,tamborim,caixa}/*.wav    tomadas separadas, so para medir
+Estrutura esperada dos dados (um instrumento por gravacao, mono ou estereo, .wav/.mp3):
+    dados/calibracao/{surdo,tamborim,caixa}/   usados para ajustar o modelo
+    dados/avaliacao/{surdo,tamborim,caixa}/    tomadas separadas, so para medir
 
 Uso:
     python identificacao.py demo
@@ -15,6 +15,7 @@ Uso:
     python identificacao.py classificar --modelo resultados/modelo.joblib --audio teste.wav
 """
 import argparse
+import hashlib
 import math
 from pathlib import Path
 
@@ -42,6 +43,7 @@ PRE = 0.005                # s antes do ataque incluidos no golpe
 JANELA_MAX = 0.150         # s: duracao maxima analisada por golpe
 JANELA_MIN = 0.040         # s: duracao minima analisada por golpe
 BANDAS_HZ = np.geomspace(40, 16000, 25)   # 24 bandas em escala logaritmica
+EXTENSOES = {".wav", ".mp3", ".flac", ".ogg", ".m4a"}   # mp3/m4a exigem libsndfile >= 1.1
 NFFT_GOLPE = 8192          # FFT do golpe inteiro (resolucao de 5 Hz)
 NOMES_FEAT = ([f"banda_{int(a)}Hz" for a in BANDAS_HZ[:-1]] +
               ["log_centroide", "log_largura", "log_rolloff85", "flatness_dB",
@@ -65,12 +67,18 @@ def stft_mag(x, nperseg=NFFT, hop=HOP):
 
 
 # ---------------------------------------------------------------- deteccao de golpes
-def detectar_ataques(x, metodo="fluxo", k=6.0, frac=0.15, dist_min=0.06):
+def detectar_ataques(x, metodo="fluxo", k=6.0, frac=0.15, dist_min=0.06,
+                     delta_dB=8.0, nivel_min_dB=-28.0):
     """Retorna instantes (em amostras) dos ataques.
 
     metodo="fluxo": fluxo espectral (soma das subidas positivas do espectro em log).
     metodo="energia": subida positiva da energia em dB.
-    O limiar combina mediana + k*MAD com uma fracao do percentil 99 da novidade.
+    1) candidatos: picos da novidade acima de max(mediana + k*MAD, frac*percentil 99);
+    2) refino no tempo (envelope de 1 ms);
+    3) validacao: a potencia (janela de 12 ms) logo apos o ataque precisa superar em delta_dB a
+       potencia logo antes (15 ms a 2 ms), e o pico precisa estar acima de nivel_min_dB
+       em relacao ao maior pico do arquivo. Isso elimina disparos duplicados na cauda de
+       um mesmo golpe e eventos fracos (ruido de sala, fala).
     A comparacao quantitativa dos dois metodos (precisao/revocacao) nao esta aqui.
     """
     _, t, S = stft_mag(x)
@@ -87,8 +95,15 @@ def detectar_ataques(x, metodo="fluxo", k=6.0, frac=0.15, dist_min=0.06):
     mad = np.median(np.abs(nov - med))
     limiar = max(med + k * mad, frac * np.percentile(nov, 99))
     picos, _ = sig.find_peaks(nov, height=limiar, distance=max(1, int(dist_min * FS / HOP)))
-    # refino no tempo: primeiro ponto do quadro em que o envelope passa de 20% do pico local
-    env = np.convolve(np.abs(x), np.ones(44) / 44, mode="same")
+    env = np.convolve(np.abs(x), np.ones(44) / 44, mode="same")   # refino fino do instante
+    cs = np.concatenate([[0.0], np.cumsum(x ** 2)])
+
+    def pot(i0, i1):                      # potencia media em [i0, i1)
+        i0, i1 = max(0, i0), min(len(x), i1)
+        return (cs[i1] - cs[i0]) / max(1, i1 - i0) + 1e-14
+
+    jan = int(0.012 * FS)                 # >= 1 periodo de um surdo grave: tira a oscilacao da portadora
+    pot_global = np.convolve(x ** 2, np.ones(jan) / jan, mode="same").max() + 1e-14
     saida = []
     for p in picos:
         c = int(t[p] * FS)
@@ -96,7 +111,14 @@ def detectar_ataques(x, metodo="fluxo", k=6.0, frac=0.15, dist_min=0.06):
         seg = env[a:b]
         if len(seg) == 0:
             continue
-        saida.append(a + int(np.argmax(seg >= 0.2 * seg.max())))
+        i = a + int(np.argmax(seg >= 0.2 * seg.max()))
+        antes = pot(i - int(0.015 * FS), i - int(0.002 * FS))
+        depois = max(pot(i + k * int(0.003 * FS), i + k * int(0.003 * FS) + jan) for k in range(9))
+        if 10 * np.log10(depois / antes) < delta_dB:
+            continue
+        if 10 * np.log10(depois / pot_global) < nivel_min_dB:
+            continue
+        saida.append(i)
     return np.array(sorted(set(saida)), dtype=int)
 
 
@@ -148,18 +170,51 @@ def caracteristicas(seg):
                                        flat, math.log10(f_grave), incl, math.log10(cent_a)]])
 
 
-def carregar_conjunto(raiz, metodo="fluxo"):
-    """Percorre raiz/<classe>/*.wav e devolve a lista de golpes com seus atributos."""
-    golpes = []
+ALIAS = {"surdo": "surdo", "tamborim": "tamborim", "tambuca": "tamborim", "caixa": "caixa"}
+
+
+def _hash(caminho):
+    return hashlib.sha1(Path(caminho).read_bytes()).hexdigest()
+
+
+def listar_audios(raiz):
+    """[(classe, caminho)]: arquivos em raiz/<classe>/ ou soltos em raiz/ (classe pelo nome do arquivo)."""
+    raiz = Path(raiz)
+    achados = []
     for c in CLASSES:
-        for arq in sorted((Path(raiz) / c).glob("*.wav")):
-            x = carregar_audio(arq)
-            ataques = detectar_ataques(x, metodo)
-            for a, (i0, i1) in zip(ataques, recortar_golpes(x, ataques)):
-                seg = x[i0:i1]
-                golpes.append(dict(classe=c, take=f"{c}/{arq.name}", t=a / FS, seg=seg,
-                                   feat=caracteristicas(seg)))
-            print(f"  {c}/{arq.name}: {len(ataques)} golpes")
+        if (raiz / c).is_dir():
+            achados += [(c, a) for a in sorted((raiz / c).iterdir()) if a.suffix.lower() in EXTENSOES]
+    for a in sorted(raiz.iterdir()):
+        if a.is_file() and a.suffix.lower() in EXTENSOES:
+            nome = a.name.lower()
+            cls = next((v for k, v in ALIAS.items() if k in nome), None)
+            if cls:
+                achados.append((cls, a))
+            else:
+                print(f"  AVISO: nao sei o instrumento de {a.name}; ponha em {raiz}/<instrumento>/")
+    return achados
+
+
+def carregar_conjunto(raiz, metodo="fluxo", excluir=None):
+    """Percorre raiz e devolve a lista de golpes com seus atributos.
+
+    excluir: conjunto de hashes de arquivos (ex.: os da calibracao). Arquivos identicos sao ignorados,
+    porque avaliar com os mesmos dados do treino nao mede nada."""
+    golpes = []
+    audios = listar_audios(raiz)
+    if not audios:
+        print(f"  AVISO: nenhum audio encontrado em {raiz}")
+    for c, arq in audios:
+        if excluir and _hash(arq) in excluir:
+            print(f"  IGNORADO {c}/{arq.name}: identico a um arquivo da calibracao")
+            continue
+        x = carregar_audio(arq)
+        ataques = detectar_ataques(x, metodo)
+        for n, (a, (i0, i1)) in enumerate(zip(ataques, recortar_golpes(x, ataques))):
+            seg = x[i0:i1]
+            golpes.append(dict(classe=c, take=f"{c}/{arq.name}", idx=n, t=a / FS, seg=seg,
+                               feat=caracteristicas(seg)))
+        print(f"  {c}/{arq.name}: {len(ataques)} golpes")
     return golpes
 
 
@@ -235,18 +290,33 @@ def treinar(calib, aval, saida, metodo="fluxo"):
     X, y, grupos = matriz(gc)
     graficos_calibracao(gc, saida)
     # selecao do modelo: validacao cruzada AGRUPADA POR TOMADA (golpes da mesma tomada nao se separam)
-    nsp = min(5, len(set(grupos)))
-    print(f"\nValidacao cruzada por tomada ({nsp} dobras) nos dados de calibracao:")
+    ntakes = {c: len({g["take"] for g in gc if g["classe"] == c}) for c in CLASSES}
+    if min(ntakes.values()) >= 2:
+        grupos_cv = grupos
+        print(f"\nValidacao cruzada por tomada ({min(5, len(set(grupos)))} dobras) nos dados de calibracao:")
+    else:
+        # sem 2 tomadas por instrumento nao existe validacao por tomada: blocos contiguos de 8 golpes
+        # da MESMA tomada. Resultado OTIMISTA (mesma sala, mesmo dia, mesmo executante).
+        grupos_cv = np.array([f"{g['take']}#{g['idx'] // 8}" for g in gc])
+        print(f"\nAVISO: tomadas por instrumento = {ntakes}. Validacao por blocos de 8 golpes da mesma tomada "
+              "(otimista); grave mais tomadas para uma validacao real.")
+    nsp = min(5, len(set(grupos_cv)))
     resultados = {}
     for nome, modelo in candidatos().items():
-        pred = cross_val_predict(modelo, X, y, groups=grupos, cv=GroupKFold(nsp))
+        pred = cross_val_predict(modelo, X, y, groups=grupos_cv, cv=GroupKFold(nsp))
         resultados[nome] = f1_score(y, pred, average="macro")
         print(f"  {nome:24s} F1 macro = {resultados[nome]:.3f}")
     melhor = max(resultados, key=resultados.get)
     print(f"-> escolhido: {melhor}")
     modelo = candidatos()[melhor].fit(X, y)
+    ga = []
     if aval:
-        print("\nAvaliacao (tomadas separadas):"); ga = carregar_conjunto(aval, metodo)
+        print("\nAvaliacao (tomadas separadas):")
+        ga = carregar_conjunto(aval, metodo, excluir={_hash(a) for _, a in listar_audios(calib)})
+        if not ga:
+            print("  (nenhum golpe util na avaliacao: etapa pulada. Ela precisa de tomadas DIFERENTES "
+                  "das de calibracao, em dados/avaliacao/<instrumento>/)")
+    if ga:
         Xa, ya, _ = matriz(ga)
         pa = modelo.predict(Xa)
         print(classification_report(ya, pa, labels=CLASSES, zero_division=0))
