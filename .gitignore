@@ -6,3 +6,4 @@ historico/
 referencias_revisadas/
 resultados_reproduzidos/*.joblib
 *.zip
+interface/execucoes/

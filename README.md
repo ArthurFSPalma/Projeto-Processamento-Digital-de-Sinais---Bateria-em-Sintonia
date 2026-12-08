@@ -4,17 +4,17 @@ A interface usa as gravações reais do grupo e reúne identificação, escuta d
 
 ## Abrir a interface
 
-Com Python instalado, na pasta do repositório:
+Com Python e as dependências científicas instalados, na pasta do repositório:
 
 ```sh
-python -m http.server 8767 --bind 127.0.0.1 --directory interface
+python servidor.py
 ```
 
-Abra http://localhost:8767 no navegador. No Windows, também é possível executar `Abrir interface.cmd`. Não abra o HTML diretamente por `file://`: o carregamento dos áudios requer o servidor local. Não é necessário instalar as dependências científicas para apenas abrir a interface.
+Abra http://localhost:8768 no navegador. No Windows, também é possível executar `Abrir interface.cmd`. Não abra o HTML diretamente por `file://`: o carregamento dos áudios requer o servidor local. Na primeira execução, crie o ambiente e instale requirements-lock.txt conforme abaixo. O servidor estático http.server não executa análises.
 
-- **Identificar:** escolha uma gravação solo, reproduza e confira os rótulos previstos por ataque.
-- **Separar:** alterne entre mistura original e faixas NMF; ajuste ganho, solo e silêncio de cada faixa.
-- **Comparar:** escolha duas tomadas do mesmo instrumento e do mesmo exercício. A confirmação de referência revisada deve refletir uma revisão real do grupo. A comparação alinha o primeiro ataque e usa tolerância de 80 ms, sem normalizar andamento.
+- **Identificar:** escolha uma gravação solo e clique em Identificar instrumentos no Python. Após o processamento, reproduza e confira os rótulos previstos por ataque.
+- **Separar:** selecione a mistura e clique em Separar instrumentos no Python. Aguarde a NMF; depois alterne entre mistura original e faixas NMF; ajuste ganho, solo e silêncio de cada faixa.
+- **Comparar:** clique em Analisar os dois áudios no Python para detectar os ataques, revise a referência e compare. Escolha duas tomadas do mesmo instrumento e do mesmo exercício. A confirmação de referência revisada deve refletir uma revisão real do grupo. A comparação alinha o primeiro ataque e usa tolerância de 80 ms, sem normalizar andamento.
 - **Explorar o som:** A/B no mesmo ponto, espectros sobrepostos, ondas e espectrogramas com escalas comuns, repetição de trecho e medidas RMS. Os dois gráficos permanecem visíveis quando se alterna a escuta.
 
 ### O que significa o filtro A/B
@@ -32,10 +32,10 @@ python -m venv .venv
 pip install -r requirements-lock.txt
 python experimentos.py
 python exportar_interface.py
-python -m unittest testar -v
+python -m unittest testar testar_servidor -v
 ```
 
-`experimentos.py` gera o modelo local e a validação cruzada por arquivo. `exportar_interface.py` regenera `interface/dados/manifesto.json` e os WAVs. Execute somente modelos joblib gerados por vocês ou de origem confiável. Os áudios e resultados exportados estão incluídos para a interface funcionar sem novo treinamento.
+`experimentos.py` gera o modelo local e a validação cruzada por arquivo. `exportar_interface.py` regenera `interface/dados/manifesto.json` e os WAVs. Execute somente modelos joblib gerados por vocês ou de origem confiável. A exportação estática permanece para reprodução histórica. O servidor integrado prepara seus modelos a partir dos áudios de calibração, sem carregar os modelos joblib recebidos.
 
 Para verificar a lógica JavaScript (Node.js):
 
@@ -48,7 +48,9 @@ A interface técnica anterior em Streamlit permanece disponível com `python -m 
 
 ## Limites e pendências de avaliação
 
-- A interface HTML carrega identificação e separação pré-calculadas. Não processa uploads arbitrários; a comparação de tempos é feita no navegador.
+- A interface executa identificação e separação no servidor Python local para as gravações existentes do grupo. O classificador e o dicionário NMF são preparados uma vez por sessão; os sinais selecionados são analisados a cada clique. Não usa eventos ou faixas pré-calculados como fallback. A comparação de tempos e os filtros são feitos no navegador.
+- Cada execução salva seu resultado JSON e WAVs em interface/execucoes/<id>, com hash do original, duração do processamento e avisos. Esta pasta é ignorada pelo Git.
+- Não há captura ao vivo nem upload arbitrário: o catálogo restringe a entrada aos oito arquivos do grupo.
 - As seis tomadas também foram usadas no ajuste do classificador. A validação de desenvolvimento separa arquivos entre treino e validação; não é avaliação final independente nem mede a revocação do detector.
 - As faixas NMF são estimativas e podem conter vazamento entre instrumentos. Na exportação local, o aprendizado do dicionário atingiu o limite de 300 iterações com avisos de convergência. O erro de reconstrução não mede isolamento de cada instrumento.
 - Ainda são necessárias referências musicais revisadas, execuções corretas/incorretas do mesmo exercício e metadados de aquisição confirmados pelo grupo. Não presumir que “samba” e “seco” representam o mesmo exercício.
