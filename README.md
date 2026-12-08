@@ -1,3 +1,61 @@
+# Interface interativa e comparação de ritmos
+
+A interface usa as gravações reais do grupo e reúne identificação, escuta das faixas separadas e comparação de ataques rítmicos. Os scripts originais de identificação e separação continuam disponíveis abaixo.
+
+## Abrir a interface
+
+Com Python instalado, na pasta do repositório:
+
+```sh
+python -m http.server 8767 --bind 127.0.0.1 --directory interface
+```
+
+Abra http://localhost:8767 no navegador. No Windows, também é possível executar `Abrir interface.cmd`. Não abra o HTML diretamente por `file://`: o carregamento dos áudios requer o servidor local. Não é necessário instalar as dependências científicas para apenas abrir a interface.
+
+- **Identificar:** escolha uma gravação solo, reproduza e confira os rótulos previstos por ataque.
+- **Separar:** alterne entre mistura original e faixas NMF; ajuste ganho, solo e silêncio de cada faixa.
+- **Comparar:** escolha duas tomadas do mesmo instrumento e do mesmo exercício. A confirmação de referência revisada deve refletir uma revisão real do grupo. A comparação alinha o primeiro ataque e usa tolerância de 80 ms, sem normalizar andamento.
+- **Explorar o som:** A/B no mesmo ponto, espectros sobrepostos, ondas e espectrogramas com escalas comuns, repetição de trecho e medidas RMS. Os dois gráficos permanecem visíveis quando se alterna a escuta.
+
+### O que significa o filtro A/B
+
+Filtro adicional de escuta: passa-altas e passa-baixas de segunda ordem em cascata, Q linear de 1/sqrt(2), sem compensação de volume. A API Web Audio recebe Q em dB nesses dois tipos; o código converte com `20*log10(Q)`. A mesma configuração é usada na escuta e no cálculo offline. As medidas RMS abrangem a gravação inteira ou o trecho em repetição, antes do volume geral; não representam qualidade musical nem acurácia. A energia percentual é relativa à energia original no mesmo intervalo.
+
+Este filtro não é a separação NMF nem altera a classificação salva. “Original” significa sem esse filtro extra; se a fonte escolhida for “Faixas separadas”, ela já passou pela NMF. A reprodução a partir do meio de um arquivo pode ter um breve transitório de filtro diferente do cálculo offline contínuo.
+
+## Reproduzir o processamento
+
+```sh
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# Linux/macOS: source .venv/bin/activate
+pip install -r requirements-lock.txt
+python experimentos.py
+python exportar_interface.py
+python -m unittest testar -v
+```
+
+`experimentos.py` gera o modelo local e a validação cruzada por arquivo. `exportar_interface.py` regenera `interface/dados/manifesto.json` e os WAVs. Execute somente modelos joblib gerados por vocês ou de origem confiável. Os áudios e resultados exportados estão incluídos para a interface funcionar sem novo treinamento.
+
+Para verificar a lógica JavaScript (Node.js):
+
+```sh
+cd interface
+node testar-audio.cjs
+```
+
+A interface técnica anterior em Streamlit permanece disponível com `python -m streamlit run app.py`. Para ela, gere antes o modelo com `python experimentos.py`.
+
+## Limites e pendências de avaliação
+
+- A interface HTML carrega identificação e separação pré-calculadas. Não processa uploads arbitrários; a comparação de tempos é feita no navegador.
+- As seis tomadas também foram usadas no ajuste do classificador. A validação de desenvolvimento separa arquivos entre treino e validação; não é avaliação final independente nem mede a revocação do detector.
+- As faixas NMF são estimativas e podem conter vazamento entre instrumentos. Na exportação local, o aprendizado do dicionário atingiu o limite de 300 iterações com avisos de convergência. O erro de reconstrução não mede isolamento de cada instrumento.
+- Ainda são necessárias referências musicais revisadas, execuções corretas/incorretas do mesmo exercício e metadados de aquisição confirmados pelo grupo. Não presumir que “samba” e “seco” representam o mesmo exercício.
+- Esta atualização de software não substitui o artigo final, os dados de identificação dos integrantes e as evidências da apresentação.
+
+---
+
 # Bateria em Sintonia
 
 Projeto de Processamento Digital de Sinais: identificar e separar três instrumentos de bateria de escola de samba (**surdo**, **tamborim** e **caixa**) a partir de gravações de áudio.

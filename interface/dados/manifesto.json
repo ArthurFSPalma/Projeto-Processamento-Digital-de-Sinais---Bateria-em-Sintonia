@@ -1,0 +1,942 @@
+{
+  "gerado_utc": "2026-12-08T00:35:07.602939+00:00",
+  "fs": 44100,
+  "solos": [
+    {
+      "id": "solo0",
+      "nome": "caixa samba.mp3",
+      "classe_informada": "caixa",
+      "audio": "dados/solo0.wav",
+      "duracao": 16.02,
+      "fs_original": 48000,
+      "sha256_original": "4580f569c3a6f2752318e58df72e3df96ddebb2df1287a1afa2bf07c2c271f8d",
+      "ganho_escuta": 0.3878899475499127,
+      "eventos": [
+        {
+          "tempo": 2.2194331065759636,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 2.380657596371882,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 2.514421768707483,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 2.6534467120181406,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 2.8161678004535147,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 2.9651927437641725,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 3.1030839002267574,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 3.4092063492063494,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 3.568027210884354,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 3.7025850340136053,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 3.843809523809524,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 4.011587301587301,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 4.316303854875283,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 4.465034013605442,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 4.616598639455782,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 4.775759637188209,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 4.9327437641723355,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 5.056893424036281,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 5.235170068027211,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 5.396281179138322,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 5.5265759637188205,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 5.682471655328798,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 5.83281179138322,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 6.000022675736961,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 6.124557823129252,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 6.262562358276644,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 6.430453514739229,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 6.576417233560091,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 6.726530612244898,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 6.8691156462585035,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 7.025215419501134,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 7.171791383219954,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 7.329977324263038,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 7.457165532879818,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 7.6289795918367345,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 7.773832199546486,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 7.920657596371882,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 8.071836734693878,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 8.22,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 8.369274376417234,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 8.509773242630386,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 8.654331065759637,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 8.82297052154195,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 8.936825396825396,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 9.10498866213152,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 9.2518820861678,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 9.40954648526077,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 9.571133786848073,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 9.711541950113379,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 9.847482993197278,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 10.019909297052154,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 10.163832199546485,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 10.289251700680271,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 10.42687074829932,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 10.596757369614512,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 10.743446712018141,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 10.890022675736962,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 11.023809523809524,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 11.194308390022675,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 11.329455782312925,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 11.476054421768707,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 11.617573696145124,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 11.785804988662132,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 11.950884353741497,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 12.089478458049886,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 12.213968253968254,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 12.357074829931973,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 12.673310657596373,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 12.98607709750567,
+          "classe": "caixa"
+        }
+      ],
+      "metodo": "fluxo",
+      "modelo": "centroide_mais_proximo"
+    },
+    {
+      "id": "solo1",
+      "nome": "caixa x 360.mp3",
+      "classe_informada": "caixa",
+      "audio": "dados/solo1.wav",
+      "duracao": 22.46,
+      "fs_original": 48000,
+      "sha256_original": "b77027b6f0611e4cc68bbef117ab039c810f1add6e3c8fa0fc0b2862bef5e63f",
+      "ganho_escuta": 0.22632715831372174,
+      "eventos": [
+        {
+          "tempo": 1.619138321995465,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 4.246802721088436,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 6.876054421768708,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 9.62639455782313,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 11.550045351473923,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 13.639750566893424,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 15.439931972789116,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 15.637755102040817,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 17.248662131519275,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 19.10530612244898,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 19.339274376417233,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 19.409138321995464,
+          "classe": "caixa"
+        }
+      ],
+      "metodo": "fluxo",
+      "modelo": "centroide_mais_proximo"
+    },
+    {
+      "id": "solo2",
+      "nome": "surdo samba.mp3",
+      "classe_informada": "surdo",
+      "audio": "dados/solo2.wav",
+      "duracao": 19.48,
+      "fs_original": 48000,
+      "sha256_original": "98813e0ef2664719b4f237120d4ff8b8ebed6a4167c994bbe55384e2fb46a558",
+      "ganho_escuta": 0.31412723216087524,
+      "eventos": [
+        {
+          "tempo": 2.1082766439909295,
+          "classe": "surdo"
+        },
+        {
+          "tempo": 2.7101133786848073,
+          "classe": "surdo"
+        },
+        {
+          "tempo": 3.30124716553288,
+          "classe": "surdo"
+        },
+        {
+          "tempo": 3.900907029478458,
+          "classe": "surdo"
+        },
+        {
+          "tempo": 4.500839002267574,
+          "classe": "surdo"
+        },
+        {
+          "tempo": 5.107687074829932,
+          "classe": "surdo"
+        },
+        {
+          "tempo": 5.722902494331065,
+          "classe": "surdo"
+        },
+        {
+          "tempo": 6.322902494331066,
+          "classe": "surdo"
+        },
+        {
+          "tempo": 6.913174603174603,
+          "classe": "surdo"
+        },
+        {
+          "tempo": 7.51984126984127,
+          "classe": "surdo"
+        },
+        {
+          "tempo": 8.123083900226757,
+          "classe": "surdo"
+        },
+        {
+          "tempo": 8.72687074829932,
+          "classe": "surdo"
+        },
+        {
+          "tempo": 9.336009070294784,
+          "classe": "surdo"
+        },
+        {
+          "tempo": 9.937891156462586,
+          "classe": "surdo"
+        },
+        {
+          "tempo": 10.542925170068028,
+          "classe": "surdo"
+        },
+        {
+          "tempo": 11.179138321995465,
+          "classe": "surdo"
+        },
+        {
+          "tempo": 11.767392290249433,
+          "classe": "surdo"
+        },
+        {
+          "tempo": 12.348027210884354,
+          "classe": "surdo"
+        },
+        {
+          "tempo": 12.932630385487528,
+          "classe": "surdo"
+        },
+        {
+          "tempo": 13.54249433106576,
+          "classe": "surdo"
+        },
+        {
+          "tempo": 14.146281179138322,
+          "classe": "surdo"
+        },
+        {
+          "tempo": 14.728299319727892,
+          "classe": "surdo"
+        },
+        {
+          "tempo": 15.305759637188208,
+          "classe": "surdo"
+        }
+      ],
+      "metodo": "fluxo",
+      "modelo": "centroide_mais_proximo"
+    },
+    {
+      "id": "solo3",
+      "nome": "surdo seco seco seco.mp3",
+      "classe_informada": "surdo",
+      "audio": "dados/solo3.wav",
+      "duracao": 17.95,
+      "fs_original": 48000,
+      "sha256_original": "504479fcb182f7c034f1b4cd6fe95352aa16c22ddfe0766f1f340fc15cb8f66d",
+      "ganho_escuta": 0.2876345011972221,
+      "eventos": [
+        {
+          "tempo": 3.425328798185941,
+          "classe": "surdo"
+        },
+        {
+          "tempo": 7.732403628117914,
+          "classe": "surdo"
+        },
+        {
+          "tempo": 11.839614512471655,
+          "classe": "surdo"
+        }
+      ],
+      "metodo": "fluxo",
+      "modelo": "centroide_mais_proximo"
+    },
+    {
+      "id": "solo4",
+      "nome": "tamborim samba.wav",
+      "classe_informada": "tamborim",
+      "audio": "dados/solo4.wav",
+      "duracao": 16.55,
+      "fs_original": 48000,
+      "sha256_original": "52898bee015eb979ff4e9c2e1a4c68a5e0ab4995dba078c66347d7d445a738a1",
+      "ganho_escuta": 0.8798210447608479,
+      "eventos": [
+        {
+          "tempo": 6.28827664399093,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 6.441043083900227,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 6.560272108843537,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 6.723265306122449,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 6.897256235827665,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 7.0626530612244895,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 7.169546485260771,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 7.333174603174603,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 7.517800453514739,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 7.672698412698413,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 7.767981859410431,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 7.925238095238095,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 8.098798185941043,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 8.247120181405895,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 8.351678004535147,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 8.491451247165532,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 8.67907029478458,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 8.832267573696145,
+          "classe": "caixa"
+        },
+        {
+          "tempo": 8.941383219954648,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 9.081904761904761,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 9.260045351473924,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 9.417278911564626,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 9.511451247165533,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 9.6740589569161,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 9.848934240362812,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 10.009455782312925,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 10.110204081632654,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 10.264240362811792,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 10.448684807256235,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 10.606145124716553,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 10.71297052154195,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 10.876009070294785,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 11.041746031746031,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 11.20843537414966,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 11.312426303854876,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 11.4718820861678,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 11.638344671201814,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 11.800362811791382,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 11.915986394557823,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 12.07954648526077,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 12.260839002267574,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 12.421995464852607,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 12.52687074829932,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 12.677981859410432,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 12.86984126984127,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 13.148231292517007,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 13.469274376417234,
+          "classe": "tamborim"
+        }
+      ],
+      "metodo": "fluxo",
+      "modelo": "centroide_mais_proximo"
+    },
+    {
+      "id": "solo5",
+      "nome": "tambuca sequinho .mp3",
+      "classe_informada": "tamborim",
+      "audio": "dados/solo5.wav",
+      "duracao": 14.53,
+      "fs_original": 48000,
+      "sha256_original": "4d021c7fd1f2cdecc701d5d97ffe367462958df6da6915d52469e3a07a5caeab",
+      "ganho_escuta": 0.21426386794590044,
+      "eventos": [
+        {
+          "tempo": 3.553219954648526,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 6.85437641723356,
+          "classe": "tamborim"
+        },
+        {
+          "tempo": 10.202562358276644,
+          "classe": "tamborim"
+        }
+      ],
+      "metodo": "fluxo",
+      "modelo": "centroide_mais_proximo"
+    }
+  ],
+  "misturas": [
+    {
+      "id": "mix0",
+      "nome": "samba mix.wav",
+      "duracao": 19.59,
+      "original": "dados/mix0_original.wav",
+      "ganho_comum_escuta": 0.7650391532408466,
+      "sha256_original": "8a6790393ae7707bb363a665d865a6186735ddd5a992564b88d539ca30b7b5e9",
+      "faixas": {
+        "surdo": "dados/mix0_surdo.wav",
+        "tamborim": "dados/mix0_tamborim.wav",
+        "caixa": "dados/mix0_caixa.wav"
+      },
+      "eventos": {
+        "surdo": [
+          2.2180272108843537,
+          2.8198185941043086,
+          3.411065759637188,
+          4.010612244897959,
+          4.6105895691609975,
+          5.217301587301587,
+          5.832698412698413,
+          6.432698412698413,
+          7.022947845804989,
+          7.6295691609977325,
+          8.23278911564626,
+          8.836598639455783,
+          9.44580498866213,
+          10.047573696145125,
+          10.652630385487528,
+          11.288843537414966,
+          11.877165532879818,
+          12.457709750566893,
+          13.042403628117913,
+          13.652244897959184,
+          14.256054421768708,
+          14.838049886621315,
+          15.415487528344672
+        ],
+        "tamborim": [
+          3.410793650793651,
+          3.851746031746032,
+          4.00859410430839,
+          4.30265306122449,
+          4.607664399092971,
+          4.746802721088436,
+          4.880158730158731,
+          5.041814058956916,
+          5.213696145124716,
+          5.377732426303855,
+          5.489705215419501,
+          5.653151927437642,
+          5.825011337868481,
+          5.978117913832199,
+          6.087891156462585,
+          6.245124716553288,
+          6.418707482993197,
+          6.563628117913832,
+          6.669229024943311,
+          6.721632653061224,
+          6.811224489795919,
+          7.008185941043084,
+          7.161020408163266,
+          7.280090702947846,
+          7.4432426303854875,
+          7.617142857142857,
+          7.782244897959184,
+          7.889342403628118,
+          8.053106575963719,
+          8.22748299319728,
+          8.388027210884355,
+          8.48798185941043,
+          8.645079365079365,
+          8.818684807256236,
+          8.960884353741497,
+          9.120839002267573,
+          9.211292517006802,
+          9.414625850340135,
+          9.568231292517007,
+          9.69015873015873,
+          9.848027210884354,
+          10.041950113378684,
+          10.192607709750567,
+          10.292857142857143,
+          10.459546485260772,
+          10.623378684807257,
+          10.799886621315192,
+          10.897913832199546,
+          11.049818594104309,
+          11.222244897959184,
+          11.367619047619048,
+          11.62124716553288,
+          11.796938775510204,
+          12.529433106575963,
+          12.676054421768708,
+          13.412176870748299,
+          13.651201814058957,
+          13.869024943310658,
+          14.183310657596373,
+          14.247823129251701,
+          14.837687074829931
+        ],
+        "caixa": [
+          3.4215873015873015,
+          3.5804308390022674,
+          3.7143990929705217,
+          3.853401360544218,
+          4.0140589569161,
+          4.165170068027211,
+          4.3028344671201815,
+          4.465736961451247,
+          4.607868480725624,
+          4.763151927437642,
+          4.902630385487528,
+          5.0436507936507935,
+          5.211541950113379,
+          5.516349206349206,
+          5.8165532879818596,
+          5.973333333333334,
+          6.13265306122449,
+          6.257052154195011,
+          6.431315192743764,
+          6.726371882086168,
+          6.882471655328798,
+          7.032857142857143,
+          7.197437641723356,
+          7.324580498866213,
+          7.462494331065759,
+          7.629909297052154,
+          7.778684807256236,
+          7.9261678004535145,
+          8.068979591836735,
+          8.225283446712018,
+          8.367369614512471,
+          8.53,
+          8.657233560090702,
+          8.820997732426305,
+          8.96748299319728,
+          9.120589569160998,
+          9.271700680272108,
+          9.418730158730158,
+          9.569251700680272,
+          9.691496598639455,
+          9.854195011337868,
+          10.022993197278911,
+          10.136984126984126,
+          10.304739229024943,
+          10.451768707482993,
+          10.60954648526077,
+          10.769115646258504,
+          10.904807256235827,
+          11.04748299319728,
+          11.219886621315192,
+          11.367278911564625,
+          11.48716553287982,
+          11.622562358276644,
+          11.796802721088435,
+          11.940204081632652,
+          12.089750566893423,
+          12.223809523809523,
+          12.394308390022676,
+          12.675283446712019,
+          12.817596371882086,
+          12.985759637188208,
+          13.150884353741496,
+          13.288027210884353,
+          13.413968253968253,
+          13.557120181405896,
+          13.872766439909297,
+          14.186054421768707
+        ]
+      },
+      "parametros": {
+        "k": 8,
+        "iteracoes": 200,
+        "fs": 44100
+      },
+      "erro_relativo_reconstrucao": 0.0013121796419320443
+    },
+    {
+      "id": "mix1",
+      "nome": "seco mix.wav",
+      "duracao": 9.84,
+      "original": "dados/mix1_original.wav",
+      "ganho_comum_escuta": 0.5650335104427128,
+      "sha256_original": "7c6d9cf20353d3eb6faaf4f60f6e4e47ac89d7615334ca5df1bef3d030005dee",
+      "faixas": {
+        "surdo": "dados/mix1_surdo.wav",
+        "tamborim": "dados/mix1_tamborim.wav",
+        "caixa": "dados/mix1_caixa.wav"
+      },
+      "eventos": {
+        "surdo": [
+          0.20501133786848072,
+          3.337845804988662,
+          4.512063492063492,
+          5.959365079365079,
+          8.61922902494331
+        ],
+        "tamborim": [
+          1.9830612244897958,
+          3.334761904761905,
+          4.514512471655329,
+          5.284353741496599,
+          5.964126984126984,
+          8.593537414965986
+        ],
+        "caixa": [
+          3.3390929705215417,
+          4.507460317460318,
+          5.291360544217687,
+          5.966326530612245,
+          8.595850340136055
+        ]
+      },
+      "parametros": {
+        "k": 8,
+        "iteracoes": 200,
+        "fs": 44100
+      },
+      "erro_relativo_reconstrucao": 0.00208933165556266
+    }
+  ],
+  "limites": "Classificador ajustado com as seis tomadas disponíveis. Resultados destas tomadas não são teste independente. Separação exploratória sem fontes isoladas verdadeiras."
+}
