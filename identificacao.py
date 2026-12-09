@@ -81,6 +81,11 @@ def detectar_ataques(x, metodo="fluxo", k=6.0, frac=0.15, dist_min=0.06,
        um mesmo golpe e eventos fracos (ruido de sala, fala).
     A comparacao quantitativa dos dois metodos (precisao/revocacao) nao esta aqui.
     """
+    x = np.asarray(x, dtype=float)
+    if x.ndim != 1 or not np.isfinite(x).all():
+        raise ValueError("Audio deve ser mono e conter apenas amostras finitas")
+    if len(x) < NFFT + HOP or np.max(np.abs(x)) < 1e-7:
+        return np.array([], dtype=int)
     _, t, S = stft_mag(x)
     if metodo == "fluxo":
         L = np.log1p(S / (0.01 * S.max() + 1e-12))
@@ -99,7 +104,9 @@ def detectar_ataques(x, metodo="fluxo", k=6.0, frac=0.15, dist_min=0.06,
     cs = np.concatenate([[0.0], np.cumsum(x ** 2)])
 
     def pot(i0, i1):                      # potencia media em [i0, i1)
-        i0, i1 = max(0, i0), min(len(x), i1)
+        i0, i1 = max(0, min(len(x), i0)), max(0, min(len(x), i1))
+        if i1 <= i0:
+            return 1e-14
         return (cs[i1] - cs[i0]) / max(1, i1 - i0) + 1e-14
 
     jan = int(0.012 * FS)                 # >= 1 periodo de um surdo grave: tira a oscilacao da portadora
@@ -347,6 +354,9 @@ def classificar(modelo_path, audio, metodo="fluxo"):
     m = joblib.load(modelo_path)
     x = carregar_audio(audio)
     ataques = detectar_ataques(x, metodo)
+    if not len(ataques):
+        print("Nenhum ataque detectado; captura insuficiente para classificacao.")
+        return
     golpes = recortar_golpes(x, ataques)
     X = np.array([caracteristicas(x[i0:i1]) for i0, i1 in golpes])
     pred = m["modelo"].predict(X)

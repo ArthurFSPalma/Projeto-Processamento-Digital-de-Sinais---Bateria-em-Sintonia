@@ -1,0 +1,13 @@
+VERSÃO CONSOLIDADA - 9 DE DEZEMBRO
+Abrir: Abrir interface.cmd. Endereço: http://localhost:8770
+1. Identificar: escolher caixa ou surdo, analisar e reproduzir os ataques.
+2. Separar: apresentar samba mix e seco mix como controlados.
+3. Selecionar externo01 a externo05: os cinco trechos de vídeos fornecidos pelo grupo.
+4. Clicar Separar no Python; depois alternar mistura e faixas, usar solo para discutir vazamentos.
+5. Mostrar filtros A/B como ferramenta de escuta adicional, não como separação.
+6. Explicar: NMF produz estimativas. Nome da faixa não comprova presença do instrumento.
+7. Comparar ritmos somente com referência realmente revisada do mesmo exercício.
+A primeira separação demora mais por preparar o dicionário. Iniciar antes da apresentação.
+Artigo atualizado: output/pdf/ARTIGO_ATUALIZADO_09_DEZ.pdf
+Ficha: output/pdf/FICHA_PROPOSTA_MODELO_PROFESSOR.pdf
+Preencher nomes/RAs. Não declarar validação musical ainda não realizada.
