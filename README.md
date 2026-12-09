@@ -1,3 +1,11 @@
+## Versão da apresentação de 9 de dezembro
+
+Use `python servidor.py --port 8770` e abra http://localhost:8770. No menu Separar, há dois casos controlados e cinco casos externos. Selecione e clique em Separar instrumentos no Python. A primeira execução aprende o dicionário NMF; as seguintes o reutilizam, mas recalculam a separação do áudio.
+
+Os externos são trechos de até 15 s dos cinco MP4 fornecidos pelo grupo no Drive. Nomes, hashes, autores exibidos quando legíveis e cortes estão em `documentacao/casos_externos.json`. Os instrumentos não foram anotados independentemente. A NMF sempre gera três estimativas; energia ou nome da faixa não prova que aquele instrumento esteja presente. Alguns vídeos contêm fala e instrumentos fora das classes de treino. O teste não estima acurácia de separação.
+
+A pasta de trabalho anterior do Claude foi preservada. Para os sete casos consolidados, use esta versão. `documentacao/validacao_sete_casos.json` registra as execuções reais pelo mesmo processamento utilizado no servidor.
+
 # Interface interativa e comparação de ritmos
 
 A interface usa as gravações reais do grupo e reúne identificação, escuta das faixas separadas e comparação de ataques rítmicos. Os scripts originais de identificação e separação continuam disponíveis abaixo.
@@ -22,6 +30,21 @@ Abra http://localhost:8768 no navegador. No Windows, também é possível execut
 Filtro adicional de escuta: passa-altas e passa-baixas de segunda ordem em cascata, Q linear de 1/sqrt(2), sem compensação de volume. A API Web Audio recebe Q em dB nesses dois tipos; o código converte com `20*log10(Q)`. A mesma configuração é usada na escuta e no cálculo offline. As medidas RMS abrangem a gravação inteira ou o trecho em repetição, antes do volume geral; não representam qualidade musical nem acurácia. A energia percentual é relativa à energia original no mesmo intervalo.
 
 Este filtro não é a separação NMF nem altera a classificação salva. “Original” significa sem esse filtro extra; se a fonte escolhida for “Faixas separadas”, ela já passou pela NMF. A reprodução a partir do meio de um arquivo pode ter um breve transitório de filtro diferente do cálculo offline contínuo.
+
+## Casos reais (vídeos da internet)
+
+A aba **Separar** mostra dois tipos de mistura:
+
+- **Controlado:** `samba mix.wav` e `seco mix.wav`, gravados pelo grupo no mesmo ambiente da calibração.
+- **Caso real:** áudio extraído de vídeos da internet com os instrumentos tocando juntos, gravados com outros instrumentos, músicos, microfones e salas. Servem para ver como o método reage fora das condições de calibração.
+
+Para adicionar um caso real (requer `ffmpeg` no PATH):
+
+```sh
+python adicionar_caso_real.py video.mp4 --nome "real1 surdo e tamborim" --fonte "https://link-do-video" --instrumentos surdo tamborim --inicio 30 --fim 60
+```
+
+O script extrai o áudio (mono, 44,1 kHz), salva em `Dados/avaliacao/` e registra a gravação em `interface/dados/manifesto.json` com o link e os instrumentos presentes. Reinicie o servidor e escolha o caso na aba Separar. A interface mostra a porcentagem de energia de cada faixa e se o instrumento está presente no vídeo: energia numa faixa de instrumento ausente indica vazamento. Prefira trechos de até 60 s.
 
 ## Reproduzir o processamento
 

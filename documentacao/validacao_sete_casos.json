@@ -1,0 +1,86 @@
+[
+  {
+    "caso": "samba mix.wav",
+    "tipo": "controlado",
+    "status": "done",
+    "seconds": 143.64,
+    "message": "Processamento concluído nesta execução.",
+    "execucao": "validacao_mix0_1796830013956932300",
+    "erro_reconstrucao": 0.0013121796419320443,
+    "avisos": [
+      "Maximum number of iterations 300 reached. Increase it to improve convergence."
+    ]
+  },
+  {
+    "caso": "seco mix.wav",
+    "tipo": "controlado",
+    "status": "done",
+    "seconds": 9.81,
+    "message": "Processamento concluído nesta execução.",
+    "execucao": "validacao_mix1_1796830157610536800",
+    "erro_reconstrucao": 0.00208933165556266,
+    "avisos": [
+      "Maximum number of iterations 300 reached. Increase it to improve convergence."
+    ]
+  },
+  {
+    "caso": "externo01.wav",
+    "tipo": "real",
+    "status": "done",
+    "seconds": 20.29,
+    "message": "Processamento concluído nesta execução.",
+    "execucao": "validacao_externo01_1796830167429886500",
+    "erro_reconstrucao": 0.0009217210903255073,
+    "avisos": [
+      "Maximum number of iterations 300 reached. Increase it to improve convergence."
+    ]
+  },
+  {
+    "caso": "externo02.wav",
+    "tipo": "real",
+    "status": "done",
+    "seconds": 21.58,
+    "message": "Processamento concluído nesta execução.",
+    "execucao": "validacao_externo02_1796830187733492800",
+    "erro_reconstrucao": 0.0010073887260448335,
+    "avisos": [
+      "Maximum number of iterations 300 reached. Increase it to improve convergence."
+    ]
+  },
+  {
+    "caso": "externo03.wav",
+    "tipo": "real",
+    "status": "done",
+    "seconds": 22.16,
+    "message": "Processamento concluído nesta execução.",
+    "execucao": "validacao_externo03_1796830209320093800",
+    "erro_reconstrucao": 0.00026496079066742,
+    "avisos": [
+      "Maximum number of iterations 300 reached. Increase it to improve convergence."
+    ]
+  },
+  {
+    "caso": "externo04.wav",
+    "tipo": "real",
+    "status": "done",
+    "seconds": 16.33,
+    "message": "Processamento concluído nesta execução.",
+    "execucao": "validacao_externo04_1796830231486939400",
+    "erro_reconstrucao": 0.00037637954799797256,
+    "avisos": [
+      "Maximum number of iterations 300 reached. Increase it to improve convergence."
+    ]
+  },
+  {
+    "caso": "externo05.wav",
+    "tipo": "real",
+    "status": "done",
+    "seconds": 14.58,
+    "message": "Processamento concluído nesta execução.",
+    "execucao": "validacao_externo05_1796830247821006300",
+    "erro_reconstrucao": 0.0006440379934206331,
+    "avisos": [
+      "Maximum number of iterations 300 reached. Increase it to improve convergence."
+    ]
+  }
+]

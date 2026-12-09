@@ -16,6 +16,10 @@ OUT.mkdir(parents=True,exist_ok=True)
 
 def exportar():
     model=joblib.load(ROOT/'resultados_reproduzidos/modelo_local.joblib')
+    try:  # preserva tipo/fonte/instrumentos dos casos reais registrados por adicionar_caso_real.py
+        anteriores={m['nome']:m for m in json.loads((OUT/'manifesto.json').read_text(encoding='utf-8'))['misturas']}
+    except (OSError,ValueError,KeyError):
+        anteriores={}
     report={'gerado_utc':datetime.now(timezone.utc).isoformat(),'fs':FS,'solos':[],'misturas':[],
             'limites':'Classificador ajustado com as seis tomadas disponíveis. Resultados destas tomadas não são teste independente. Separação exploratória sem fontes isoladas verdadeiras.'}
     def save(name,x,gain):
@@ -40,6 +44,10 @@ def exportar():
         item={'id':f'mix{i}','nome':path.name,'duracao':len(x)/FS,'original':save(f'mix{i}_original.wav',x,gain),'ganho_comum_escuta':gain,
               'sha256_original':hashlib.sha256(path.read_bytes()).hexdigest(),'faixas':{},'eventos':{},'parametros':{'k':8,'iteracoes':200,'fs':FS},
               'erro_relativo_reconstrucao':float(np.linalg.norm(sum(tracks)-x)/max(np.linalg.norm(x),1e-12))}
+        meta=anteriores.get(path.name,{})
+        item['tipo']=meta.get('tipo','controlado')
+        for k in ('fonte','instrumentos','descricao'):
+            if k in meta: item[k]=meta[k]
         for c,y in zip(CLASSES,tracks):
             item['faixas'][c]=save(f'mix{i}_{c}.wav',y,gain)
             item['eventos'][c]=(detectar_ataques(y,'fluxo')/FS).tolist()

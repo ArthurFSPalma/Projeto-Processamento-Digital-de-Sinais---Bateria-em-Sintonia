@@ -25,7 +25,7 @@ DICTIONARY = None
 DICTIONARY_WARNINGS = []
 
 def catalog():
-    return {group: [{k: v for k, v in item.items() if k in ('id', 'nome', 'classe_informada', 'duracao')} for item in CATALOG[group]] for group in ('solos', 'misturas')}
+    return {group: [{k: v for k, v in item.items() if k in ('id', 'nome', 'classe_informada', 'duracao', 'tipo', 'fonte', 'instrumentos', 'descricao', 'inicio_trecho', 'fim_trecho', 'video_original', 'autor_exibido')} for item in CATALOG[group]] for group in ('solos', 'misturas')}
 
 def update(job, **values):
     with LOCK:

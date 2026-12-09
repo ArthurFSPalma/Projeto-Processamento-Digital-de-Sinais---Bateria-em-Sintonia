@@ -29,7 +29,10 @@ class HTTPTests(unittest.TestCase):
     def test_catalog_no_saved_results(self):
         with urlopen(self.url+'/api/catalog') as response: data=json.load(response)
         self.assertEqual(len(data['solos']),6)
-        self.assertEqual(len(data['misturas']),2)
+        self.assertGreaterEqual(len(data['misturas']),2)
+        controlados=[x for x in data['misturas'] if x.get('tipo','controlado')=='controlado']
+        self.assertEqual(len(controlados),2)
+        self.assertTrue(all(x.get('fonte') for x in data['misturas'] if x.get('tipo')=='real'))
         self.assertTrue(all('eventos' not in x and 'faixas' not in x for group in data.values() for x in group))
     def test_path_rejected(self):
         self.post({'action':'identify','ids':['../identificacao.py']},400)
